@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant S as Sender (Host1)
+    participant R as Receiver (Host2)
+
+    S->>R: DATA seq=5, status=New
+    R-->>S: ACK ack=5
+    S->>R: DATA seq=6, status=New
+    Note over R: seq=6 frame corrupted on the wire<br/>(CRC-CCITT checksum fails)
+    S->>R: DATA seq=7, status=New
+    Note over R: seq=7 arrives, but expected=6<br/>(out of order) -> discard, re-ACK 5
+    R-->>S: ACK ack=5 (duplicate)
+    Note over S: timer for seq=6 expires (Timeout)
+    rect rgb(245, 235, 220)
+    Note over S,R: Go-Back-N: whole outstanding window is resent
+    S->>R: DATA seq=6, status=TO (retransmit)
+    S->>R: DATA seq=7, status=TO (retransmit)
+    end
+    R-->>S: ACK ack=6
+    R-->>S: ACK ack=7
+    Note over S: base advances to 8, window slides forward

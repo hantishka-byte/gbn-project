@@ -1,0 +1,12 @@
+# GBN communication log - node=Host1 - started 2026-11-29 19:45:00
+# config: port=49129 peer=('127.0.0.1', 49130) DataSize=1024 ErrorRate=2.0 LostRate=2.0 SWSize=8 InitSeqNo=1 Timeout=200ms
+1, pdu_to_send=1, status=New, ackedNo=0, pduType=DATA, outcome=OK
+2, pdu_to_send=2, status=New, ackedNo=0, pduType=DATA, outcome=OK
+3, pdu_to_send=3, status=New, ackedNo=0, pduType=DATA, outcome=OK
+4, pdu_to_send=4, status=New, ackedNo=0, pduType=DATA, outcome=OK
+5, pdu_to_send=5, status=New, ackedNo=0, pduType=DATA, outcome=OK
+6, pdu_to_send=6, status=New, ackedNo=0, pduType=DATA, outcome=OK
+7, pdu_to_send=7, status=New, ackedNo=0, pduType=DATA, outcome=OK
+8, pdu_to_send=8, status=New, ackedNo=0, pduType=DATA, outcome=OK
+1, pdu_exp=0, pdu_recv=1, status=OK, pduType=ACK
+2, pdu_exp=1, pdu_recv=2, status=OK, pduType=ACK

@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> WaitExpected
+    WaitExpected --> WaitExpected: checksum fails (DataErr)<br/>discard silently, no ACK sent
+    WaitExpected --> ReAck: wrong seq (NoErr), discard payload
+    ReAck --> WaitExpected: re-send ACK(expectedSeq-1)
+    WaitExpected --> Deliver: seq == expectedSeq (OK)
+    Deliver --> WaitExpected: append data, expectedSeq++,<br/>send ACK(seq)
+    Deliver --> Finished: frame type == FIN
+    Finished --> [*]: write RecvFile to disk,<br/>send FIN_ACK(seq)

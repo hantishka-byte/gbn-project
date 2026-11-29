@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph HostA["Host1 process"]
+        direction TB
+        CfgA["config_host1.ini"] --> NodeA["GBNNode"]
+        FileA["SendFile (local disk)"] --> SendA["sender thread<br/>(sliding window + timer)"]
+        NodeA --> SendA
+        NodeA --> RecvA["recv thread<br/>(single UDP socket)"]
+        RecvA --> FileAout["RecvFile (local disk)"]
+        NodeA --> LogA["host1.log"]
+    end
+
+    subgraph HostB["Host2 process"]
+        direction TB
+        CfgB["config_host2.ini"] --> NodeB["GBNNode"]
+        FileB["SendFile (local disk)"] --> SendB["sender thread<br/>(sliding window + timer)"]
+        NodeB --> SendB
+        NodeB --> RecvB["recv thread<br/>(single UDP socket)"]
+        RecvB --> FileBout["RecvFile (local disk)"]
+        NodeB --> LogB["host2.log"]
+    end
+
+    SendA -- "UDP: DATA / FIN<br/>(ErrorRate% / LostRate% injected)" --> RecvB
+    RecvB -- "UDP: ACK / FIN_ACK<br/>(ErrorRate% / LostRate% injected)" --> SendA
+    SendB -- "UDP: DATA / FIN<br/>(ErrorRate% / LostRate% injected)" --> RecvA
+    RecvA -- "UDP: ACK / FIN_ACK<br/>(ErrorRate% / LostRate% injected)" --> SendB

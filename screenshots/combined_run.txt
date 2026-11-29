@@ -1,0 +1,29 @@
+[Host1] listening on UDP port 49129, peer = 127.0.0.1:49130
+[Host1] SendFile='../test_data/testfile_3mb.bin'  RecvFile='../received/host1_received_from_host2.bin'  LogFile='../logs/host1.log'
+[Host1] DataSize=1024 SWSize=8 ErrorRate=2.0% LostRate=2.0% Timeout=200ms InitSeqNo=1
+[Host1] file send complete (3149824 bytes, 3076 PDUs).
+[Host1] file receive complete (3149824 bytes) -> ../received/host1_received_from_host2.bin
+[Host1] finished in 28.392s
+  data_sent: 3076
+  data_retrans_timeout: 984
+  ack_sent: 3943
+  data_recv_ok: 3076
+  data_recv_err: 176
+  data_recv_seqerr: 867
+  ack_recv: 3740
+  timeouts: 123
+
+[Host2] listening on UDP port 49130, peer = 127.0.0.1:49129
+[Host2] SendFile='../test_data/testfile_host2_3mb.bin'  RecvFile='../received/host2_received_from_host1.bin'  LogFile='../logs/host2.log'
+[Host2] DataSize=1024 SWSize=8 ErrorRate=2.0% LostRate=2.0% Timeout=200ms InitSeqNo=1
+[Host2] file receive complete (3149824 bytes) -> ../received/host2_received_from_host1.bin
+[Host2] file send complete (3149824 bytes, 3076 PDUs).
+[Host2] finished in 28.604s
+  data_sent: 3076
+  data_retrans_timeout: 1048
+  ack_sent: 3900
+  data_recv_ok: 3076
+  data_recv_err: 161
+  data_recv_seqerr: 824
+  ack_recv: 3772
+  timeouts: 131

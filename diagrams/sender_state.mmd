@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Filling: chunks remain & window not full
+    Filling --> Filling: send next PDU as New,<br/>start timer if it was idle
+    Filling --> WaitAck: window full OR no more chunks to queue
+    WaitAck --> Filling: ACK advances base<br/>(room opens in window)
+    WaitAck --> Retransmit: retransmission timer expires
+    Retransmit --> WaitAck: resend entire outstanding<br/>window [base, nextSeq) as TO,<br/>restart timer
+    WaitAck --> Done: base == nextSeq<br/>AND all chunks already queued
+    Done --> [*]
